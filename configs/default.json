@@ -1,0 +1,18 @@
+{
+  "name": "Trailblazer-R default LIBERO evaluation config",
+  "note": "Used automatically by python -m worldvla and python -m rynnvla.evaluate. Do not override.",
+  "gates_mm": {
+    "world": {
+      "libero_spatial": 10,
+      "libero_object": 5,
+      "libero_goal": 10,
+      "libero_10": 7
+    },
+    "rynn": {
+      "libero_spatial": 10,
+      "libero_object": 7,
+      "libero_goal": 10,
+      "libero_10": 7
+    }
+  }
+}

@@ -29,7 +29,13 @@ def main():
         assert path.stat().st_size == item['bytes'], path
         assert hashlib.sha256(path.read_bytes()).hexdigest() == item['sha256'], path
     assert len(manifest['files']) == 16, 'Expected World 4 checkpoints + Rynn 12 heads'
-    print('PASS: tracked source syntax, JSON, host paths, file sizes and all 16 draft hashes')
+    defaults = json.loads((ROOT / 'configs/default.json').read_text())
+    expected = {
+        'world': {'libero_spatial': 10, 'libero_object': 5, 'libero_goal': 10, 'libero_10': 7},
+        'rynn': {'libero_spatial': 10, 'libero_object': 7, 'libero_goal': 10, 'libero_10': 7},
+    }
+    assert defaults['gates_mm'] == expected, defaults['gates_mm']
+    print('PASS: tracked source syntax, JSON, host paths, file sizes, default gates and all 16 draft hashes')
 
 
 if __name__ == '__main__':

@@ -6,13 +6,8 @@ from pathlib import Path
 LOW = [-.9375, -.9375, -.9375, -.24214286, -.375, -.36428571, -1.]
 HIGH = [.9375, .9375, .9375, .34821429, .375, .375, 1.]
 
-# Best-release suite defaults in millimetres (rot = xyz_m * 5).
-SUITE_GATE_MM = {
-    'libero_spatial': 10,
-    'libero_object': 10,
-    'libero_goal': 10,
-    'libero_10': 7,
-}
+_DEFAULTS = json.loads((Path(__file__).resolve().parents[1]/'configs/default.json').read_text())
+SUITE_GATE_MM = _DEFAULTS['gates_mm']['rynn']
 
 
 def gate_config_for_suite(suite):

@@ -4,25 +4,22 @@ Threshold units are controller goal increments, not measured displacement or
 rotation geodesic distance. Teacher-forced references are candidate-prefix
 conditional and are NOT an independent native AR oracle.
 """
+import json
 import math
+from pathlib import Path
 from .contract import decode_step
 
 DEFAULT_GATE = dict(xyz_unit='m_goal_delta', rotation_unit='rad_axisangle_delta_component',
                     gripper_unit='binary_sign', xyz_threshold=.01, rotation_threshold=.05,
                     controller_scale_xyz=.05, controller_scale_rotation=.5, control_delta=True)
 
-# Best-release suite defaults (metres / radians). Callers should not expose these knobs.
-SUITE_GATE = {
-    'libero_spatial': (0.01, 0.05),
-    'libero_object': (0.01, 0.05),
-    'libero_goal': (0.01, 0.05),
-    'libero_10': (0.007, 0.035),
-}
+_DEFAULTS = json.loads((Path(__file__).resolve().parents[1]/'configs/default.json').read_text())
+SUITE_GATE_MM = _DEFAULTS['gates_mm']['world']
 
 
 def gate_for_suite(suite):
-    xyz, rot = SUITE_GATE[suite]
-    return dict(DEFAULT_GATE, xyz_threshold=xyz, rotation_threshold=rot)
+    xyz = SUITE_GATE_MM[suite] / 1000.0
+    return dict(DEFAULT_GATE, xyz_threshold=xyz, rotation_threshold=xyz * 5.0)
 
 class AbsoluteGate:
     def __init__(self, config):

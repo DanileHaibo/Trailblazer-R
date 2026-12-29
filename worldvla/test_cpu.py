@@ -5,7 +5,7 @@ Run: python -m unittest worldvla.test_cpu -v
 import unittest
 from pathlib import Path
 from .contract import valid, decode_step
-from .engine import AbsoluteGate, DEFAULT_GATE, query
+from .engine import AbsoluteGate, DEFAULT_GATE, gate_for_suite, query
 
 
 def step(token=10133):
@@ -29,6 +29,12 @@ class CPUContracts(unittest.TestCase):
         self.assertFalse(gate([0], a)[0])
         with self.assertRaises(ValueError):
             AbsoluteGate(dict(DEFAULT_GATE, xyz_threshold=float('nan')))
+        object_gate = gate_for_suite('libero_object')
+        long_gate = gate_for_suite('libero_10')
+        self.assertEqual(object_gate['xyz_threshold'], 0.005)
+        self.assertEqual(object_gate['rotation_threshold'], 0.025)
+        self.assertEqual(long_gate['xyz_threshold'], 0.007)
+        self.assertEqual(long_gate['rotation_threshold'], 0.035)
 
     def test_single_block_first_rejection_and_eos_recovery(self):
         proposal = step()*5+[8710]

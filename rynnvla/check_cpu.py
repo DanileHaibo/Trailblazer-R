@@ -24,6 +24,8 @@ def main():
     assert len(plan) == 2000 and sum(len(p['order']) for p in plan) == 4000
     from .gate import gate_config_for_suite
     gate = AbsoluteGate(gate_config_for_suite('libero_spatial'))
+    assert gate_config_for_suite('libero_object')['xyz']['absolute_tolerance'] == [0.007, 0.007, 0.007]
+    assert gate_config_for_suite('libero_10')['xyz']['absolute_tolerance'] == [0.007, 0.007, 0.007]
     row = [10004]+[10133]*7+[15004]
     assert gate(row, row)[0]
     opposite = row.copy(); opposite[-2] = 10006
